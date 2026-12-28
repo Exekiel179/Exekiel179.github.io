@@ -1,0 +1,36 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Shape from "../../components/Shape.astro";
+import { getPosts, isoDate, minutes, next, postUrl, tagUrl } from "../../lib/posts";
+export async function getStaticPaths() {
+  const all = await getPosts();
+  return all.map((post) => ({ params: { id: post.id }, props: { post, more: next(post, all) } }));
+}
+const { post, more } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth <= 3);
+const d = post.data;
+---
+<Base title={d.title} description={d.summary} type="article">
+  <article class="article">
+    <header>
+      <h1 style={`view-transition-name:post-${post.id}`}>{d.title}</h1>
+      <p class="meta">
+        <time datetime={isoDate(d.date)}>{isoDate(d.date)}</time>
+        {d.updated && <span>更新于 {isoDate(d.updated)}</span>}
+        <span>约 {minutes(post)} 分钟</span>
+        {d.tags.map((t) => <a href={tagUrl(t)}>{t}</a>)}
+      </p>
+    </header>
+    <div class="map" title="点击跳到对应位置"><Shape body={post.body ?? ""} /></div>
+    {toc.length > 1 && (
+      <nav class="toc" aria-label="本文目录"><ol>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+  {more.length > 0 && (
+    <aside class="more" aria-label="继续阅读"><h2>{d.series ?? "继续读"}</h2><ul>{more.map(({ post: p, label }) => <li>{label && <span>{label}</span>}<a href={postUrl(p)}>{p.data.title}</a><p>{p.data.summary}</p></li>)}</ul></aside>
+  )}
+  <script>import "../../scripts/article";</script>
+</Base>

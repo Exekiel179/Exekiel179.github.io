@@ -1,0 +1,24 @@
+---
+import Shape from "./Shape.astro";
+import { shapeOf } from "../lib/shape";
+import { isoDate, minutes, postUrl, type Post } from "../lib/posts";
+interface Props { posts: Post[]; level?: "h2" | "h3" }
+const { posts, level: H = "h2" } = Astro.props;
+const longest = Math.max(...posts.map((p) => shapeOf(p.body ?? "").reduce((n, b) => n + b.size, 0)));
+---
+<ol class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={postUrl(p)}>
+        <div class="post-text">
+          <H style={`view-transition-name:post-${p.id}`}>{p.data.title}</H>
+          <p>{p.data.summary}</p>
+        </div>
+        <div class="post-side">
+          <Shape body={p.body ?? ""} longest={longest} />
+          <span><time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time><span>约 {minutes(p)} 分钟</span>{p.data.draft && <b>草稿</b>}</span>
+        </div>
+      </a>
+    </li>
+  ))}
+</ol>

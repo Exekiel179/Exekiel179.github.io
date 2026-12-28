@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" role="img" aria-label="三层核查">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#0f172a; }
+      .m { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#64748b; }
+      .w { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#ffffff; }
+      .mono { font-family: "SF Mono","Menlo","Consolas",monospace; fill:#0f172a; }
+    </style>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="380" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="948" height="348" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="t" x="40" y="52" font-size="20" font-weight="700">三层核查：过程 → 实质 → 人审</text>
+  <text class="m" x="40" y="76" font-size="13">ai-checked 与 skip 都不是完成证据；交接与定稿认人审通过</text>
+
+  <g filter="url(#sh)">
+    <rect x="60" y="100" width="860" height="70" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="110" cy="135" r="20" fill="#2563eb"/>
+  <text class="w" x="110" y="141" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <text class="t" x="150" y="126" font-size="16" font-weight="700">AI 过程</text>
+  <text class="mono" x="150" y="150" font-size="13">/crosscheck</text>
+  <text class="m" x="420" y="140" font-size="13">表文一致 · 引文存在 · 格式检查</text>
+
+  <g filter="url(#sh)">
+    <rect x="60" y="186" width="860" height="70" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="110" cy="221" r="20" fill="#2563eb"/>
+  <text class="w" x="110" y="227" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <text class="t" x="150" y="212" font-size="16" font-weight="700">AI 实质</text>
+  <text class="mono" x="150" y="236" font-size="13">/verify</text>
+  <text class="m" x="420" y="226" font-size="13">结果成立性 · 解释边界 · 方法匹配</text>
+
+  <g filter="url(#sh)">
+    <rect x="60" y="272" width="860" height="70" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  </g>
+  <circle cx="110" cy="307" r="20" fill="#dc2626"/>
+  <text class="w" x="110" y="313" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <text class="t" x="150" y="298" font-size="16" font-weight="700" fill="#dc2626">人审核实</text>
+  <text class="mono" x="150" y="322" font-size="13">Panel 核实</text>
+  <text class="m" x="420" y="312" font-size="13" fill="#dc2626">关键主张的责任锚点 · 定稿前必经</text>
+</svg>

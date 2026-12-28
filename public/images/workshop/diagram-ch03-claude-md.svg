@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" role="img" aria-label="即时交互 vs 持久配置与三层 CLAUDE.md">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#0f172a; }
+      .m { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#64748b; }
+      .w { font-family: "PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif; fill:#ffffff; }
+      .mono { font-family: "SF Mono","Menlo","Consolas",monospace; fill:#0f172a; }
+    </style>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="420" rx="18" fill="#ffffff"/>
+  <rect x="16" y="16" width="948" height="388" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="t" x="40" y="52" font-size="20" font-weight="700">用 Markdown 约束工作台：即时交互 vs 持久配置</text>
+  <text class="m" x="40" y="76" font-size="13">稳定规则进文件；一次性说明当场说；各层规则保持一致</text>
+
+  <!-- left: instant vs persistent -->
+  <g filter="url(#sh)">
+    <rect x="40" y="100" width="280" height="120" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="70" cy="130" r="14" fill="#2563eb"/>
+  <text class="w" x="70" y="135" font-size="12" font-weight="700" text-anchor="middle">A</text>
+  <text class="t" x="96" y="136" font-size="15" font-weight="700">即时交互</text>
+  <text class="m" x="56" y="168" font-size="12">聊天框一次性说明</text>
+  <text class="m" x="56" y="190" font-size="12">适合：单次澄清、临时约束</text>
+  <text class="m" x="56" y="206" font-size="11">不跨会话复用</text>
+
+  <g filter="url(#sh)">
+    <rect x="40" y="236" width="280" height="110" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  </g>
+  <circle cx="70" cy="266" r="14" fill="#2563eb"/>
+  <text class="w" x="70" y="271" font-size="12" font-weight="700" text-anchor="middle">B</text>
+  <text class="t" x="96" y="272" font-size="15" font-weight="700">持久配置</text>
+  <text class="m" x="56" y="304" font-size="12">CLAUDE.md / Skills</text>
+  <text class="m" x="56" y="326" font-size="12">适合：跨任务稳定规则</text>
+
+  <!-- three layers -->
+  <g filter="url(#sh)">
+    <rect x="350" y="100" width="380" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="380" cy="136" r="16" fill="#2563eb"/>
+  <text class="w" x="380" y="141" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <text class="t" x="410" y="128" font-size="14" font-weight="700">用户级 ~/.claude/CLAUDE.md</text>
+  <text class="m" x="410" y="150" font-size="12">个人偏好 · 跨项目习惯（通常不进 Git）</text>
+
+  <g filter="url(#sh)">
+    <rect x="350" y="186" width="380" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="380" cy="222" r="16" fill="#2563eb"/>
+  <text class="w" x="380" y="227" font-size="13" font-weight="700" text-anchor="middle">2</text>
+  <text class="t" x="410" y="214" font-size="14" font-weight="700">项目级 ./CLAUDE.md</text>
+  <text class="m" x="410" y="236" font-size="12">目录约定 · 禁止动作 · 审批规则（进 Git）</text>
+
+  <g filter="url(#sh)">
+    <rect x="350" y="272" width="380" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <circle cx="380" cy="308" r="16" fill="#2563eb"/>
+  <text class="w" x="380" y="313" font-size="13" font-weight="700" text-anchor="middle">3</text>
+  <text class="t" x="410" y="300" font-size="14" font-weight="700">子目录级 data/CLAUDE.md 等</text>
+  <text class="m" x="410" y="322" font-size="12">局部约束，如 raw 只读</text>
+
+  <!-- cwd panel -->
+  <g filter="url(#sh)">
+    <rect x="750" y="100" width="190" height="244" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  </g>
+  <text class="t" x="845" y="136" font-size="14" font-weight="700" text-anchor="middle">工作空间</text>
+  <text class="m" x="845" y="160" font-size="12" text-anchor="middle">cwd = 项目根</text>
+  <text class="m" x="845" y="182" font-size="12" text-anchor="middle">先 cd 再启动</text>
+  <rect x="770" y="210" width="150" height="40" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text class="mono" x="845" y="235" font-size="11" text-anchor="middle">/init → CLAUDE.md</text>
+  <text class="m" x="845" y="280" font-size="11" text-anchor="middle">稳定复用 → md</text>
+  <text class="m" x="845" y="302" font-size="11" text-anchor="middle">流程按需 → skill</text>
+
+  <rect x="40" y="360" width="900" height="30" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text class="t" x="490" y="380" font-size="12" text-anchor="middle">判断口径：稳定且跨任务复用 → CLAUDE.md；任务流程且按需触发 → skill；一次性说明 → 当场说</text>
+</svg>

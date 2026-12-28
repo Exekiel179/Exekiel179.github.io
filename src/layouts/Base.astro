@@ -1,0 +1,53 @@
+---
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "../styles/global.css";
+import { SITE } from "../site";
+interface Props { title?: string; description?: string; type?: "website" | "article" }
+const { title, description = SITE.intro, type = "website" } = Astro.props;
+const full = title ? `${title} - ${SITE.name}` : SITE.name;
+const canonical = SITE.url ? new URL(Astro.url.pathname, SITE.url).href : null;
+const here = Astro.url.pathname;
+const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, { href: "/projects/", text: "项目", on: here.startsWith("/projects") }];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {SITE.url && <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav aria-label="主导航">{nav.map((n) => <a href={n.href} aria-current={n.on ? "true" : undefined}>{n.text}</a>)}</nav>
+      <div class="tools">
+        <button type="button" id="open-search">搜索 <kbd>/</kbd></button>
+        <button type="button" id="theme">切换深浅色</button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span>{SITE.name}</span>
+      <a href={SITE.github}>GitHub</a>
+      {SITE.url && <a href="/rss.xml">RSS</a>}
+    </footer>
+    <dialog id="search" aria-label="搜索文章">
+      <input type="search" placeholder="搜标题、正文或代码" aria-label="搜索文章" autocomplete="off" />
+      <p role="status"></p>
+      <ul></ul>
+    </dialog>
+    <script>import "../scripts/site";</script>
+  </body>
+</html>

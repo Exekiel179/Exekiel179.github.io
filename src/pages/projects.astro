@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+import { PROJECTS } from "../site";
+---
+<Base title="项目" description="开源项目">
+  <section class="intro small"><h1>开源项目</h1></section>
+  <ul class="projects">{PROJECTS.map((p) => <li><h2><a href={p.url}>{p.name}</a></h2><p>{p.text}</p><span>{p.lang}</span></li>)}</ul>
+</Base>
