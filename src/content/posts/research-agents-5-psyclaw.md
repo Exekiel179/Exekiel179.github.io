@@ -1,19 +1,15 @@
 ---
-title: 科研智能体教程 5：PsyClaw 上手
+title: 让 PsyClaw 当研究助理
 date: 2026-09-11
 updated: 2026-12-28
 tags: [智能体, 科研, PsyClaw]
-summary: 安装、配置模型服务、常用斜杠命令、三层核查，以及 chat、analysis、academic 三种模式。
+summary: 你当课题负责人，它当助理：起草方案、跑分析、留记录，要紧的地方等你批准。
 series: 科研智能体教程
 ---
 
-PsyClaw 是面向社会科学的研究智能体工作台：研究者担任课题负责人（PI），系统充当研究助理（RA）。它组织可审计的方案、脚本、结果与人工审核记录，但不替代统计软件，亦不将未经核验的数值陈述为事实。
+PsyClaw 是给社会科学研究用的智能体工作台。你是课题负责人，它是研究助理：方案、脚本、结果和你的审核记录，它都帮你收在一个项目里。
 
-<strong>如何稳定安装与配置 PsyClaw，并按科研节奏加以使用？</strong>
-
-- <strong>如何安装与更新？</strong>Node 版本、npm 安装、国内镜像与 `psyclaw update` 各自解决哪一层问题。
-- <strong>凭据放在哪里？</strong>模型服务用 `/provider` 配置；密钥只留在 `~/.psyclaw/agent`，绝不进项目。
-- <strong>命令、Panel、模式如何配合？</strong>斜杠命令推进任务；三层核查约束；`Shift+Tab` 在 chat / analysis / academic 间切换。
+它不替代统计软件，数还是得由统计工具来算。这一篇从安装讲起，再到模型服务、常用命令、三层核查和三种模式。
 
 > <strong>版本说明：</strong>本章按 0.30.2 写成，命令里锁定的也是这个版本。截至 2026-12-28，npm 上的最新版是 0.35.4，许可证标为 CC BY-NC 4.0；用新版时以 `/help` 和随包说明为准。
 

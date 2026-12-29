@@ -3,6 +3,6 @@ import Base from "../layouts/Base.astro";
 import { PROJECTS } from "../site";
 ---
 <Base title="项目" description="开源项目">
-  <section class="intro small"><h1>开源项目</h1></section>
+  <section class="intro small"><h1>做过的小工具</h1><p>都开源，拿去用就好。</p></section>
   <ul class="projects">{PROJECTS.map((p) => <li><h2><a href={p.url}>{p.name}</a></h2><p>{p.text}</p><span>{p.lang}</span></li>)}</ul>
 </Base>

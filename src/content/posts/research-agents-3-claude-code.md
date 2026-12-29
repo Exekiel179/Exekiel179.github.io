@@ -1,22 +1,17 @@
 ---
-title: 科研智能体教程 3：Claude Code 基础
+title: 和 Claude Code 一起干活
 date: 2026-09-11
 updated: 2026-12-28
 tags: [智能体, 科研, Claude Code]
-summary: 用 CLAUDE.md 写项目规则，用斜杠命令控制会话，再接上 skill、MCP 和 plan 模式。
+summary: 怎么把项目里的规矩写给它看，常用命令有哪些，skill 和 MCP 又是做什么的。动手之前，先让它把计划讲一遍。
 series: 科研智能体教程
 ---
 
-本章说明如何将 Claude Code 嵌入真实研究项目：分清即时交互与持久配置，以 Markdown / CLAUDE.md 约定规则，以全量 slash 与 plan 模式控制会话，以 skill 按需加载流程，并以 MCP（含传输方式与 MNE-MCP）接入真实分析软件。
+装好以后，难的是让它按你的规矩干活。
 
-<strong>如何将工作台建设为可维护的研究控制面？</strong>
+这一篇先写一份 `CLAUDE.md`，把项目里的约定讲清楚；再认一遍命令，不用背，当字典查就行。后半篇讲 skill 和 MCP：一个用来存做事的步骤，一个用来接 MNE 这样的分析软件。最后是 plan 模式，让它先说打算怎么做，你点头了再动手。
 
-- <strong>如何用 Markdown 与模型协作？</strong>即时交互与持久配置如何分工；`CLAUDE.md` 如何把稳定规则写进项目。
-- <strong>CLI / Slash 管什么？</strong>启动前子命令与 flags、启动后全量目录（含 `/focus`）、并行与 plan 模式。
-- <strong>Skill 为何优雅？</strong>五原则与可复用协议；渐进式披露如何对抗上下文腐化。
-- <strong>MCP 如何接分析？</strong>传输方式与 Client/Server/Tools；以 MNE-MCP 为主做自然语言调用。
-
-## 1. 使用 Markdown 与模型交流
+## 1. 用 Markdown 跟它说话
 
 Claude Code 的项目规则、技能说明与多数自定义命令，都以 **Markdown** 写成。`CLAUDE.md` 与 `SKILL.md` **不会被解释器执行**，只会被模型阅读；真正跑数据的是 Python / R / MNE / SPSS 等。应先以 Markdown 清晰表述约定，再讨论命令与扩展机制。
 
@@ -40,7 +35,7 @@ Claude Code 的项目规则、技能说明与多数自定义命令，都以 **Ma
 
 > <strong>基本区分：</strong>Markdown 属于配置语言而非程序语言。规则表述失当最多导致误解；脚本错误则可能导致运行失败或数据损坏。因此，稳定约定宜写入 `.md`，计算逻辑宜置于可复跑脚本。
 
-### 1.2 工作空间：当前目录即上下文
+### 1.2 你在哪个文件夹，它就看哪个文件夹
 
 Claude Code 以你启动时所在的<strong>当前工作目录（cwd）</strong>为项目根。它默认在该目录树内读写文件、运行命令；你用自然语言提到的路径，也相对这个根解释。
 
@@ -65,7 +60,7 @@ claude "解释本仓库结构"   # 带初始问题启动
 
 各层内容会**一起读入**，离启动目录越近的越晚读到。几层规则互相矛盾时，模型不一定听哪一层，所以要保持一致。变长时可用 `@docs/xxx.md` 把细则 import 进来，让根文件保持目录式骨架。
 
-### 1.4 即时交互 vs 持久配置
+### 1.4 随口说的，和写下来的
 
 理解 Markdown 与工作空间之后，宜先分清**从哪几个入口控制 Claude Code**。所有入口可归为两层：一次性的即时交互，与可复用的持久配置。
 
@@ -74,7 +69,7 @@ claude "解释本仓库结构"   # 带初始问题启动
 
 稳定的科研工作流通常由二者共同支撑：**持久配置定底盘**（规则、能力、目录约定写一次复用多次）；**即时交互处理临场任务**（提问、临时切模型、临时压缩上下文）。另有**启动前** CLI flags（如 `claude --model`、`--add-dir`）决定工作台以何种参数启动。
 
-### 1.5 通过 CLAUDE.md 与模型交互
+### 1.5 把规矩写进 CLAUDE.md
 
 判断口径：**稳定且跨任务复用 → CLAUDE.md；任务流程且按需触发 → skill；一次性说明 → 当场说**。
 
@@ -110,7 +105,7 @@ claude "解释本仓库结构"   # 带初始问题启动
 >
 > **卡住看哪里** 看不到文件 → 必须在项目根，文件名严格为 `CLAUDE.md`<br>不遵守 → 规则太抽象，改成具体路径与动词<br>越写越长 → 大段说明挪到 `docs/`，用 `@` import
 
-## 2. 通过 CLI 与 slash 调用内置命令
+## 2. 命令速查
 
 控制面分两层：**启动前**用 CLI 子命令与 flags 决定模型、目录、权限与后台会话；**启动后**用 slash 管理会话状态、视图、工具连接与审查。下列依据官方 [CLI reference](https://code.claude.com/docs/en/cli-reference) 与 [commands](https://code.claude.com/docs/en/commands)（2026 文档，含 v2.1.2xx 更新）整理。可用性随平台、套餐与版本变化；以本机 `claude --help`、`/help` 为准。
 
@@ -170,7 +165,7 @@ claude "解释本仓库结构"   # 带初始问题启动
 
 > <strong>安全提示：</strong>`--dangerously-skip-permissions` / `bypassPermissions` 仅用于可丢弃沙盒或 CI。真实科研项目不要默认开启。完整 flag 列表见官方文档；`claude --help` 不会列出全部 flag。
 
-### 2.2 启动后：Slash 命令全量目录（按最新文档）
+### 2.2 启动后：全部斜杠命令
 
 输入 `/` 可筛选命令。部分命令受平台 / 套餐隐藏；少数需打全名才出现（如 `/heapdump`、`/rate-limit-options`）。
 
@@ -310,7 +305,7 @@ claude agents
 | `/loop` | 周期性重复同一提示 | 设间隔与预算；勿对写数据裸跑 |
 | `/hooks` | 审查工具事件钩子 | 改变默认行为，应进版本控制 |
 
-## 3. 为什么 skill 是智能体最优雅的概念
+## 3. Skill：把做事的步骤存下来
 
 长提示词可向模型说明拟执行的任务，但难以在多任务、多项目中稳定复用。Skill 将**任务协议**写成可版本控制的目录：需要时加载，用完不再占满上下文。
 
@@ -319,11 +314,11 @@ claude agents
 <figcaption>图 3-2 Skill 的渐进式披露：L1 索引常驻，L2 触发时加载，L3 用到再打开。</figcaption>
 </figure>
 
-### 3.1 重要：复杂工作需要可复用协议
+### 3.1 复杂的活，不想每次从头讲
 
 科研中大量工作具有结构化特征——量表审查、缺失诊断、APA 结果骨架、文献核验。将其写成 skill，即相当于为 agent 提供一份**带停机条件的操作手册**：明确输入、输出位置，以及何时必须请求人工审批。复杂工作因此可交接、可审查，而不依赖某次对话中的即兴安排。
 
-### 3.2 简洁：渐进式披露与上下文腐化
+### 3.2 用到才读，少占上下文
 
 对话过长时，旧结论、失效假设与重复说明会混杂，模型更难区分哪些仍有效——此现象常称为<strong>上下文腐化（context rot）</strong>。Skill 以 <strong>progressive disclosure（渐进式披露）</strong>控制加载：
 
@@ -341,7 +336,7 @@ Prompt debt **大段提示词的五个问题**
 - **难维护**：改一步往往要重写整段
 - **难复用**：难以平稳迁移到下一项目
 
-### 3.3 简单：安装与编写
+### 3.3 安装和编写
 
 一个 skill 至少是「一个目录 + `SKILL.md`」。最简 frontmatter 只需清晰的 `description`（何时用 / 何时不用）。
 
@@ -387,7 +382,7 @@ my-skill/
 | 全流程学术流水线 | academic-research-skills（ARS） | [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) |
 | 实验执行与解释边界 | experiment-agent | [Imbad0202/experiment-agent](https://github.com/Imbad0202/experiment-agent) |
 
-### 3.4 自己写 skill：五原则 + 完整示例
+### 3.4 自己写一个 skill
 
 写 skill 不需要复杂工具：建目录、写 `SKILL.md`、放到 skills 路径。能否写出“稳定可复用”的 skill，取决于是否遵循下列五条原则。
 
@@ -472,7 +467,7 @@ description: Use when the user is doing psychology research, especially study de
 - 自动检查量表条目方向：scripts/check_scale_reliability.py
 ```
 
-### 3.5 Skill 初次尝试
+### 3.5 先试一个
 
 > <strong>练习：安装或编写一个最小 skill 并调用一次</strong>（约 10 分钟）
 >
@@ -482,7 +477,7 @@ description: Use when the user is doing psychology research, especially study de
 >
 > **卡住看哪里** 列表没有 → YAML frontmatter 语法或路径错误<br>触发平淡 → description 缺少具体触发词<br>想卸载 → `/plugin uninstall` 或删除对应目录
 
-### 3.6 多个 skill 组成 plugin
+### 3.6 几个 skill 打包成 plugin
 
 <strong>Skill 是一种能力；Plugin 是一组能力的安装包。</strong>Plugin 可打包多个 skill、子代理、自定义命令，乃至 MCP 配置，经 marketplace 一次安装即可完成整套配置。
 
@@ -493,7 +488,7 @@ Skill vs Plugin **能力单元与分发单元**
 - **ARS 示例**：`academic-research-skills` 将 deep-research、paper、reviewer、pipeline 等打包，一次安装即可按命令触发流水线。
 - **管理**：`/plugin marketplace add …` → `/plugin install …` → `/plugin` 启停与卸载。
 
-## 4. 标准化扩展接口：MCP 的由来与结构
+## 4. MCP：接上外面的软件
 
 模型默认只会生成文本。要让它查天气、读邮箱、跑脑电或调 SPSS，需要<strong>工具调用（tool call）</strong>：模型发出结构化请求，由运行环境真正执行，再把结果送回下一轮推理。MCP 把这类接入标准化。
 
@@ -585,7 +580,7 @@ mne-mcp status
 
 > <strong>边界：</strong>MCP 解决执行层，不替代研究设计、伦理、变量构念与结论签字。工具返回仍须回到参数、脚本与图中核对。
 
-## 5. 使用 Plan 模式，避免模型做无用功
+## 5. Plan 模式：先说打算，再动手
 
 复杂改动若直接让模型动手，常见失败模式是：尚未摸清代码 / 数据边界就大范围编辑，随后反复返工。官方工作流建议：大型变更前先进入 **plan mode**（`/plan`）——先探索与成文方案，经人确认后再执行。
 

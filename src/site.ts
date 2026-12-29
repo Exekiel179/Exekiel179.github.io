@@ -1,10 +1,14 @@
 // 站点信息都在这里改
 export const SITE = {
-  name: "技术笔记",
-  intro: "写代码、搭服务，也做心理学和脑电数据分析的工具。",
+  name: "Exekiel",
+  title: "怕忘，所以记下来。",
+  intro: "我写代码、搭服务，也做心理学和脑电数据分析的工具。做的时候弄明白了什么，就记在这儿。",
   url: "https://exekiel179.github.io", // 换域名时改这里；RSS 和站点地图也用它
   github: "https://github.com/Exekiel179",
 };
+
+// 系列名和它在首页的一句介绍
+export const SERIES: Record<string, string> = { 科研智能体教程: "工作坊讲义改的，一共六篇，从头往后读。" };
 
 // 中文标签对应的网址；不写就直接用标签本身
 export const TAG_SLUGS: Record<string, string> = { 部署: "deploy", 前端: "frontend", 智能体: "agents", 记忆: "memory", 科研: "research" };

@@ -1,10 +1,11 @@
 ---
 import "@fontsource-variable/jetbrains-mono/wght.css";
+import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
 import "../styles/global.css";
 import { SITE } from "../site";
 interface Props { title?: string; description?: string; type?: "website" | "article" }
 const { title, description = SITE.intro, type = "website" } = Astro.props;
-const full = title ? `${title} - ${SITE.name}` : SITE.name;
+const full = title ? `${title} - ${SITE.name}` : `${SITE.name}：${SITE.title.replace(/。$/, "")}`;
 const canonical = SITE.url ? new URL(Astro.url.pathname, SITE.url).href : null;
 const here = Astro.url.pathname;
 const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, { href: "/projects/", text: "项目", on: here.startsWith("/projects") }];
@@ -33,13 +34,12 @@ const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, {
       <a class="brand" href="/">{SITE.name}</a>
       <nav aria-label="主导航">{nav.map((n) => <a href={n.href} aria-current={n.on ? "true" : undefined}>{n.text}</a>)}</nav>
       <div class="tools">
-        <button type="button" id="open-search">搜索 <kbd>/</kbd></button>
-        <button type="button" id="theme">切换深浅色</button>
+        <button type="button" id="open-search">搜索</button>
+        <button type="button" id="theme">深浅色</button>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <span>{SITE.name}</span>
       <a href={SITE.github}>GitHub</a>
       {SITE.url && <a href="/rss.xml">RSS</a>}
     </footer>

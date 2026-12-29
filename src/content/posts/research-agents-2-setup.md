@@ -1,19 +1,15 @@
 ---
-title: 科研智能体教程 2：安装和配置环境
+title: 从零把环境装好
 date: 2026-09-11
 updated: 2026-12-28
 tags: [智能体, 科研, Claude Code]
-summary: 按 Node.js、Git、npm 镜像、Claude Code、API key 的顺序安装，每装一步就验证一步。
+summary: Node.js、Git、Claude Code、API key，一样一样装。每装完一样先试一下，出了错也知道该回头查哪一步。
 series: 科研智能体教程
 ---
 
-环境安装宜视为一条可诊断的依赖链：每一步仅新增一项依赖，并立即保留验证结果。完成主线五步后，再按附录处理镜像、计费、模型对照、本地推理与多供应商切换。
+装环境最怕一口气全装完，最后报了错，不知道是谁的问题。
 
-<strong>如何稳定建立最小可用的运行环境？</strong>
-
-- <strong>装什么、按什么顺序？</strong>Node → Git →（可选）npm 镜像 → Claude Code → API key 验证。
-- <strong>如何确认每一步成功？</strong>每安装一层即运行对应 `--version` 或一次对话。
-- <strong>密钥与计费如何处理？</strong>密钥永不进仓库；Coding Plan 与按 token 付费按用量选型。
+所以这一篇一次只装一样，装完马上试。主线五步走完就能用了；镜像、计费、本地模型这些放在附录，用到再翻。密钥有一条从头管到尾：别写进项目仓库。
 
 <figure class="pic">
 <a href="/images/workshop/diagram-ch02-install-chain.svg"><img src="/images/workshop/diagram-ch02-install-chain.svg" alt="五步安装验证链：Node、Git、npm镜像、Claude Code、API对话验证" width="980" height="340" loading="lazy"></a>

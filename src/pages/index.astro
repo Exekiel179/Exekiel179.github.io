@@ -1,25 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
-import Shape from "../components/Shape.astro";
-import { getPosts, isoDate, minutes, postUrl, tagUrl } from "../lib/posts";
-import { SITE } from "../site";
+import { getPosts, postUrl, tagUrl } from "../lib/posts";
+import { SERIES, SITE } from "../site";
 const posts = await getPosts();
-const [first, ...rest] = posts;
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+const series = [...new Set(posts.flatMap((p) => p.data.series ?? []))].map((name) => ({
+  name, items: posts.filter((p) => p.data.series === name).sort((a, b) => a.id.localeCompare(b.id)),
+}));
 ---
 <Base>
-  <section class="intro"><h1>{SITE.intro.split(/(?<=，)/).map((s) => <span>{s}</span>)}</h1></section>
-  <div class="list-head">
-    <nav aria-label="标签">{tags.map((t) => <a href={tagUrl(t)}>{t}</a>)}</nav>
-    <p class="legend" aria-hidden="true"><i class="text"></i>正文<i class="code"></i>代码<i class="head"></i>标题</p>
-  </div>
-  {first && (
-    <article class="lead"><a href={postUrl(first)}>
-      <h2 style={`view-transition-name:post-${first.id}`}>{first.data.title}</h2>
-      <p>{first.data.summary}</p>
-      <div class="post-side"><Shape body={first.body ?? ""} /><span><time datetime={isoDate(first.data.date)}>{isoDate(first.data.date)}</time><span>约 {minutes(first)} 分钟</span></span></div>
-    </a></article>
-  )}
-  {rest.length > 0 && <PostList posts={rest} />}
+  <section class="intro"><h1>{SITE.title}</h1><p>{SITE.intro}</p></section>
+  <PostList posts={posts.filter((p) => !p.data.series)} />
+  {series.map((s) => (
+    <section class="series">
+      <h2>{s.name}</h2>
+      {SERIES[s.name] && <p>{SERIES[s.name]}</p>}
+      <ol>{s.items.map((p) => <li><a href={postUrl(p)} style={`view-transition-name:post-${p.id}`}>{p.data.title}</a></li>)}</ol>
+    </section>
+  ))}
+  <nav class="tags" aria-label="标签">{tags.map((t) => <a href={tagUrl(t)}>{t}</a>)}</nav>
 </Base>

@@ -1,27 +1,22 @@
 ---
-title: 科研智能体教程 6：前沿智能体怎么看
+title: 新工具太多，该怎么看
 date: 2026-09-11
 updated: 2026-12-28
 tags: [智能体, 科研]
-summary: 桌面智能体、Pi、OpenCode 和 Hermes 各走了什么路线，用权限、证据、人审三个问题来比较。
+summary: 桌面智能体、Pi、OpenCode、Hermes，各有各的走法。不用个个都追，先问三件事：权限、证据、谁来审。
 series: 科研智能体教程
 ---
 
-本章不聚焦单一产品名称，而考察四条线索：桌面与多端工作台、以 Pi 为代表的轻量可组合 harness、完全由人类工程师维护的 OpenCode，以及以 Hermes 为代表的技能沉淀路径。
+新工具出得太快，追是追不完的。
 
-<strong>面对快速迭代的新工具，如何建立有原则的观察框架？</strong>
-
-- <strong>桌面智能体带来什么？</strong>从终端到本地文件、浏览器与协作入口的能力扩展，以及权限边界。
-- <strong>为何关注 Pi 生态？</strong>最小核心 + 扩展的思路，如何衍生出 oh-my-pi、OpenClaw 等形态。
-- <strong>OpenCode 代表什么？</strong>“坚守人性”：模型无关、由人类工程师维护的开源 harness。
-- <strong>“自动进化”指什么？</strong>Hermes 如何把经验写成可复用技能，又为何仍需人审。
+所以这一篇不排名，只挑四个方向看看：搬到桌面上的智能体、小而能拼的 Pi、由人类工程师维护的 OpenCode，还有会把经验存成技能的 Hermes。看的时候都问同样三个问题：它能动什么，留下了什么证据，最后由谁来审。
 
 <figure class="pic">
 <a href="/images/workshop/diagram-ch06-frontier.svg"><img src="/images/workshop/diagram-ch06-frontier.svg" alt="四条前沿线索：桌面智能体、Pi系 harness、OpenCode、Hermes 技能沉淀" width="1000" height="400" loading="lazy"></a>
 <figcaption>图 6-1 四条观察线索：桌面化、可组合 harness、人类维护的 OpenCode、技能沉淀；统一用权限 / 证据 / 人审三问评估。</figcaption>
 </figure>
 
-## 1. 从命令行到桌面智能体
+## 1. 从命令行搬到桌面
 
 终端智能体（如 Claude Code、Codex CLI）擅长在项目目录内读写文件并执行命令。2025–2026 年的显著趋势，是将同类能力接入**桌面工作台**：本地文件、浏览器、系统通知与多应用协作被纳入同一会话，从而降低上下文搬运成本，同时也扩大了权限与隐私风险。
 
@@ -33,7 +28,7 @@ series: 科研智能体教程
 
 > <strong>原则：</strong>会话可跨端续接，并不意味着原始数据与授权可默认随之迁移。新增连接器前应先分级：只读检索、项目写入、外发消息、公开发布——风险越高，越须显式批准，并优先使用脱敏副本。
 
-## 2. 简洁高效：Pi 及其衍生智能体
+## 2. 小而能拼：Pi 和它的亲戚们
 
 [Pi](https://pi.dev/) 代表一种工程取向：**先保留精简的终端核心**，再通过扩展、skills 与提示模板加入能力。对科研团队而言，这意味着可将“数据只读、输出目录、验收规则”实现为少量可审查扩展，而非一次性引入难以审计的庞大黑箱。
 
@@ -92,7 +87,7 @@ opencode --version
 
 > <strong>为什么放在这里：</strong>OpenCode 放入第 6 章，是为了对照“自动进化”叙事——不是否定技能沉淀，而是提醒：**可审计的人类维护配置**仍是科研工作台的一条稳健路线。日常主线仍以 Claude Code + PsyClaw 为主；OpenCode 作模型无关备胎与教学对照。
 
-## 4. 自动进化：Hermes
+## 4. 会自己攒经验的 Hermes
 
 [Hermes Agent](https://hermes-agent.nousresearch.com/docs/)（Nous Research）把重点放在**跨会话记忆与技能沉淀**：完成复杂任务后，把可复用步骤写成 skill；在后续使用中继续改进这些 skill，并用检索回忆相关历史。它强调随使用积累而更贴合既有工作方式，而非每次从零提示。
 
