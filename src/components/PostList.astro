@@ -1,14 +1,9 @@
 ---
+import Card from "./Card.astro";
 import { isoDate, minutes, postUrl, type Post } from "../lib/posts";
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
 ---
-<ul class="posts">
-  {posts.map((p) => (
-    <li><a href={postUrl(p)}>
-      <h2 style={`view-transition-name:post-${p.id}`}>{p.data.title}</h2>
-      <p>{p.data.summary}</p>
-      <small><time datetime={isoDate(p.data.date)}>{isoDate(p.data.date)}</time><span>约 {minutes(p)} 分钟</span>{p.data.draft && <b>草稿</b>}</small>
-    </a></li>
-  ))}
-</ul>
+<div class="cards">
+  {posts.map((p) => <Card href={postUrl(p)} kind={p.data.draft ? "草稿" : p.data.series ?? "文章"} side={isoDate(p.data.date)} title={p.data.title} text={p.data.summary} foot={`约 ${minutes(p)} 分钟`} name={`post-${p.id}`} level="h2" />)}
+</div>

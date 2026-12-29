@@ -1,6 +1,6 @@
 ---
 import "@fontsource-variable/jetbrains-mono/wght.css";
-import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
+import "@fontsource/noto-serif-sc/600.css";
 import "../styles/global.css";
 import { SITE } from "../site";
 interface Props { title?: string; description?: string; type?: "website" | "article" }
@@ -30,21 +30,19 @@ const nav = [{ href: "/", text: "文章", on: !/^\/(projects|courses)/.test(here
   </head>
   <body data-host={SITE.url ? new URL(SITE.url).hostname : undefined}>
     <a class="skip" href="#main">跳到正文</a>
-    <header class="top">
+    <header class="top"><div>
       <a class="brand" href="/">{SITE.name}</a>
       <nav aria-label="主导航">{nav.map((n) => <a href={n.href} aria-current={n.on ? "true" : undefined}>{n.text}</a>)}</nav>
-      <div class="tools">
-        <button type="button" id="open-search">搜索</button>
-        <button type="button" id="theme">深浅色</button>
-      </div>
-    </header>
+      <button type="button" id="open-search">搜索</button>
+      <a class="btn dark" href="/#contact">联系我</a>
+    </div></header>
     <main id="main"><slot /></main>
-    <footer>
-      <a href="/#contact">联系我</a>
-      <a href={SITE.github}>GitHub</a>
-      {SITE.url && <a href="/rss.xml">RSS</a>}
-      <span data-visitors hidden></span>
-    </footer>
+    <footer><div>
+      <p class="brand">{SITE.name}</p>
+      <nav aria-label="站内">{nav.map((n) => <a href={n.href}>{n.text}</a>)}</nav>
+      <nav aria-label="站外"><a href={`mailto:${SITE.email}`}>邮箱</a><a href={SITE.github}>GitHub</a>{SITE.url && <a href="/rss.xml">RSS</a>}</nav>
+      <p><button type="button" id="theme">切换深浅色</button><span data-visitors hidden></span></p>
+    </div></footer>
     <dialog id="search" aria-label="搜索文章">
       <input type="search" placeholder="搜标题、正文或代码" aria-label="搜索文章" autocomplete="off" />
       <p role="status"></p>

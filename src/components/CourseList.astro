@@ -1,8 +1,7 @@
 ---
+import Card from "./Card.astro";
 import { COURSES, courseUrl } from "../courses";
-interface Props { level?: "h2" | "h3" }
-const { level: H = "h3" } = Astro.props;
 ---
-<ul class="courses">
-  {COURSES.map((c) => <li><a href={courseUrl(c)}><H class="course-name">{c.title}</H><p>{c.summary}</p><small>{c.steps.length} 关，{c.time}，免费</small></a></li>)}
-</ul>
+<div class="cards">
+  {COURSES.map((c) => <Card href={courseUrl(c)} kind="动手课" side="免费" title={c.title} text={c.summary} foot={`${c.steps.length} 关，${c.time}`} art="stroop" level="h2" lead />)}
+</div>

@@ -1,0 +1,13 @@
+---
+import Art from "./Art.astro";
+interface Props { href: string; kind: string; title: string; text: string; side?: string; foot?: string; art?: "cat" | "stroop" | "bowl"; lead?: boolean; name?: string; level?: "h2" | "h3" }
+const { href, kind, title, text, side, foot, art, lead = false, name, level: H = "h3" } = Astro.props;
+---
+<a class:list={["card", { lead }]} href={href}>
+  <div class="card-top"><span>{kind}</span>{side && <span>{side}</span>}</div>
+  <div class="card-body">
+    <div><H style={name && `view-transition-name:${name}`}>{title}</H><p>{text}</p></div>
+    {art && <Art name={art} />}
+    {foot && <small>{foot}</small>}
+  </div>
+</a>
