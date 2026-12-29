@@ -7,7 +7,7 @@
   --sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--mono:"JetBrains Mono Variable",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
 }
 [data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/2 var(--sans);overflow-wrap:break-word}
 a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
