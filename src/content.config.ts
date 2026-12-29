@@ -11,7 +11,8 @@ export const collections = {
       updated: z.coerce.date().optional(),
       tags: z.array(z.string()).min(1),
       summary: z.string(),
-      series: z.string().optional(), // 同一系列按文件名排序
+      series: z.string().optional(),
+      order: z.number().default(0), // 系列里的第几篇；不写就按文件名排序
       draft: z.boolean().default(false),
     }),
   }),

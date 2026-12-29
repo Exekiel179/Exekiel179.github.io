@@ -4,9 +4,13 @@ import { shapeOf } from "./shape";
 
 export type Post = CollectionEntry<"posts">;
 
+/** 系列里的先后 */
+export const byOrder = (a: Post, b: Post) => a.data.order - b.data.order || a.id.localeCompare(b.id);
+export const inSeries = (name: string, all: Post[]) => all.filter((p) => p.data.series === name).sort(byOrder);
+
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection("posts", (p) => import.meta.env.DEV || !p.data.draft);
-  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || byOrder(a, b));
 }
 
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
@@ -30,7 +34,7 @@ export function related(post: Post, all: Post[], n = 2) {
 /** 系列文章给出上一篇和下一篇，其他文章按标签推荐 */
 export function next(post: Post, all: Post[]) {
   if (!post.data.series) return related(post, all).map((p) => ({ post: p, label: "" }));
-  const same = all.filter((p) => p.data.series === post.data.series).sort((a, b) => a.id.localeCompare(b.id));
+  const same = inSeries(post.data.series, all);
   const i = same.findIndex((p) => p.id === post.id);
   return [{ post: same[i - 1], label: "上一篇" }, { post: same[i + 1], label: "下一篇" }].filter((x) => x.post);
 }

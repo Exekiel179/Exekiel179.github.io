@@ -51,6 +51,7 @@ footer .brand{color:#f3f1ea}footer nav{display:grid;gap:12px;align-content:start
 .card.lead{grid-column:span 2}.lead .card-body{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr auto;gap:12px 40px;padding:44px 40px 28px}.lead :is(h2,h3){font-size:clamp(28px,3vw,38px);line-height:1.35}.lead .card-body p{font-size:17px;margin:18px 0}.lead .art{width:100%;max-width:300px;grid-row:1/3;grid-column:2;align-self:center;justify-self:end;margin:0}
 .band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding:112px 0 120px}
 .head{margin-bottom:80px}.head h2,.contact h2{font:600 clamp(32px,4vw,48px)/1.3 var(--title);letter-spacing:-.01em}
+.band + .band{background:none;box-shadow:none}
 .steps{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 32px}
 .steps li{counter-increment:n;border-top:1px solid light-dark(#d3cfc0,#46433b);padding-top:20px}.steps li::before{content:counter(n);font:14px/1.6 var(--mono);color:var(--soft)}
 .steps a{display:block;color:var(--ink);text-decoration:none}.steps h3{font:600 21px/1.5 var(--title);margin:14px 0 10px}.steps a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.steps p{margin:0;color:var(--soft);font-size:16px;line-height:1.8}

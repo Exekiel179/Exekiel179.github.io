@@ -1,10 +1,10 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { getPosts, isoDate, minutes, next, postUrl, tagUrl } from "../../lib/posts";
+import { getPosts, inSeries, isoDate, minutes, next, postUrl, tagUrl } from "../../lib/posts";
 export async function getStaticPaths() {
   const all = await getPosts();
-  return all.map((post) => ({ params: { id: post.id }, props: { post, more: next(post, all), part: 1 + all.filter((p) => p.data.series === post.data.series && p.id < post.id).length } }));
+  return all.map((post) => ({ params: { id: post.id }, props: { post, more: next(post, all), part: post.data.series ? 1 + inSeries(post.data.series, all).indexOf(post) : 0 } }));
 }
 const { post, more, part } = Astro.props;
 const { Content, headings } = await render(post);

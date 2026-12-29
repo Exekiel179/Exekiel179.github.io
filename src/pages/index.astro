@@ -3,22 +3,27 @@ import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import Contact from "../components/Contact.astro";
 import { COURSES, courseUrl } from "../courses";
-import { getPosts, isoDate, minutes, postUrl, tagUrl } from "../lib/posts";
+import { getPosts, inSeries, isoDate, minutes, postUrl, tagUrl } from "../lib/posts";
 import { SERIES, SITE } from "../site";
 const posts = await getPosts();
-const [first, ...rest] = posts.filter((p) => !p.data.series);
+const first = posts[0];
+const rest = posts.filter((p) => !p.data.series && p !== first);
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
 const series = [...new Set(posts.flatMap((p) => p.data.series ?? []))].map((name) => ({
-  name, items: posts.filter((p) => p.data.series === name).sort((a, b) => a.id.localeCompare(b.id)),
+  name, items: inSeries(name, posts),
 }));
+const now = series.find((s) => s.name === first.data.series);
+const lead = now
+  ? { kind: `连载，共 ${now.items.length} 篇`, title: now.name, text: SERIES[now.name], foot: `第一篇：${first.data.title}` }
+  : { kind: "文章", title: first.data.title, text: first.data.summary, foot: `约 ${minutes(first)} 分钟` };
 ---
 <Base>
   <section class="hero">
     <h1>{SITE.title.split(/(?<=，)/).map((t) => <span>{t}</span>)}</h1>
-    <div><p>{SITE.intro}</p><p class="buttons"><a class="btn dark" href={postUrl(first)}>读最新一篇</a><a class="btn" href="/courses/">动手做个小项目</a></p></div>
+    <div><p>{SITE.intro}</p><p class="buttons"><a class="btn dark" href={postUrl(first)}>从养猫读起</a><a class="btn" href="/courses/">动手做个小项目</a></p></div>
   </section>
   <section class="cards" aria-label="最近更新">
-    <Card lead href={postUrl(first)} kind="文章" side={isoDate(first.data.date)} title={first.data.title} text={first.data.summary} foot={`约 ${minutes(first)} 分钟`} art="cat" name={`post-${first.id}`} level="h2" />
+    <Card lead href={postUrl(first)} {...lead} side={isoDate(first.data.date)} art="cat" level="h2" />
     {COURSES.map((c) => <Card href={courseUrl(c)} kind="动手课" side="免费" title={c.title} text={c.summary} foot={`${c.steps.length} 关，${c.time}`} art="stroop" level="h2" />)}
     {rest.map((p) => <Card href={postUrl(p)} kind="文章" side={isoDate(p.data.date)} title={p.data.title} text={p.data.summary} foot={`约 ${minutes(p)} 分钟`} name={`post-${p.id}`} level="h2" />)}
   </section>

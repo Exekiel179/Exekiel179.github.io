@@ -9,10 +9,11 @@ export const SITE = {
 };
 
 // 系列名和它在首页的一句介绍
-export const SERIES: Record<string, string> = { 科研智能体教程: "工作坊讲义改的，一共六篇，从头往后读。" };
+export const SERIES: Record<string, string> = { 养一只会失忆的猫: "跟着一只叫年糕的猫，把智能体从头学一遍。从进门写到看家，十三篇带能直接跑的代码。",
+  科研智能体教程: "工作坊讲义改的，一共六篇，从头往后读。" };
 
 // 中文标签对应的网址；不写就直接用标签本身
-export const TAG_SLUGS: Record<string, string> = { 部署: "deploy", 前端: "frontend", 智能体: "agents", 记忆: "memory", 科研: "research" };
+export const TAG_SLUGS: Record<string, string> = { 部署: "deploy", 前端: "frontend", 智能体: "agents", 记忆: "memory", 科研: "research", 评测: "evals", 安全: "security", 训练: "training" };
 
 export const PROJECTS = [
   { name: "SPSS-MCP", lang: "Python", url: "https://github.com/Exekiel179/SPSS-MCP", text: "让 AI 助手直接操作 IBM SPSS Statistics。用日常语言描述分析，它会写成 SPSS 语法，交给本机的 SPSS 运行，再返回结果。" },

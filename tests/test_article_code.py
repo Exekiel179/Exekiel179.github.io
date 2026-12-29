@@ -1,8 +1,9 @@
 """从文章里取出代码来测，保证贴出来的就是能跑的。运行：python3 tests/test_article_code.py"""
-import contextlib, io, json, re, unittest
+import contextlib, io, json, re, subprocess, sys, unittest
 from pathlib import Path
 
-MD = (Path(__file__).parent.parent / "src/content/posts/amnesiac-cat.md").read_text("utf-8")
+POSTS = Path(__file__).parent.parent / "src/content/posts"
+MD = (POSTS / "amnesiac-cat.md").read_text("utf-8")
 CODE = next(c for c in re.findall(r"```python\n(.*?)```", MD, re.S) if "def recall" in c)
 SHOWN = re.search(r"跑出来是这样：\n\n```text\n(.*?)```", MD, re.S)[1]
 
@@ -44,5 +45,16 @@ class ArticleCode(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m["learn"]("年糕", "窗台", "东窗", "09", "10", bad)
         self.assertEqual(len(m["recall"]("年糕", "窗台", "11")), 1)
+
+class CatSeries(unittest.TestCase):
+    def test_printed_output(self):
+        found = 0
+        for path in sorted(POSTS.glob("cat-*.md")):
+            for code, shown in re.findall(r"```python\n((?:(?!```).)*?)```\n\n跑出来是这样：\n\n```text\n(.*?)```", path.read_text("utf-8"), re.S):
+                out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, check=True).stdout
+                with self.subTest(path.name):
+                    self.assertEqual(out.strip(), shown.strip())
+                found += 1
+        self.assertEqual(found, 12)
 
 unittest.main()
