@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import CourseList from "../components/CourseList.astro";
 import PostList from "../components/PostList.astro";
 import { getPosts, postUrl, tagUrl } from "../lib/posts";
 import { SERIES, SITE } from "../site";
@@ -12,6 +14,11 @@ const series = [...new Set(posts.flatMap((p) => p.data.series ?? []))].map((name
 <Base>
   <section class="intro"><h1>{SITE.title}</h1><p>{SITE.intro}</p></section>
   <PostList posts={posts.filter((p) => !p.data.series)} />
+  <section class="series">
+    <h2>动手课</h2>
+    <p>在网页里边学边写，做完就有一个能用的小东西。</p>
+    <CourseList />
+  </section>
   {series.map((s) => (
     <section class="series">
       <h2>{s.name}</h2>
@@ -20,4 +27,5 @@ const series = [...new Set(posts.flatMap((p) => p.data.series ?? []))].map((name
     </section>
   ))}
   <nav class="tags" aria-label="标签">{tags.map((t) => <a href={tagUrl(t)}>{t}</a>)}</nav>
+  <Contact />
 </Base>

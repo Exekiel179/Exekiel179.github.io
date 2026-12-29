@@ -1,0 +1,33 @@
+---
+import "../../styles/course.css";
+import Base from "../../layouts/Base.astro";
+import Contact from "../../components/Contact.astro";
+import { COURSES } from "../../courses";
+export const getStaticPaths = () => COURSES.map((course) => ({ params: { id: course.id }, props: { course } }));
+const { course: c } = Astro.props;
+---
+<Base title={c.title} description={c.summary}>
+  <div class="article course" data-course={c.id}>
+    <header>
+      <h1>{c.title}</h1>
+      <p class="meta"><span>{c.steps.length} 关</span><span>{c.time}</span><span>{c.audience}</span><span data-reads hidden></span></p>
+    </header>
+    <nav class="toc" aria-label="课程目录"><ol>{c.steps.map((s, i) => <li><a href={`#${s.id}`}>{i + 1}. {s.title}</a></li>)}<li><a href="#finish">成品</a></li></ol></nav>
+    <div class="prose">
+      {c.intro.map((p) => <p>{p}</p>)}
+      <p><button type="button" class="plain" id="demo">先玩一遍成品</button></p>
+      <noscript><p>这门课要在网页里写代码，请先打开浏览器的 JavaScript。</p></noscript>
+      {c.steps.map((s, i) => (
+        <section class="step" id={s.id} data-step={i}>
+          <h2>{i + 1}. {s.title}</h2>
+          <p class="goal">{s.goal}</p>
+          <div class="body"></div>
+        </section>
+      ))}
+      <section class="step" id="finish"><h2>成品</h2><div class="body"><p class="locked">四关都做完，这里就能玩到你自己写的实验。</p></div></section>
+    </div>
+  </div>
+  <Contact title="哪里卡住了？" text="把那一关的名字和你的代码发给我，我来看看。想按自己的课题做一门课，也可以加我微信聊。" />
+  <dialog id="play" aria-label="实验"><button type="button" class="plain">关闭</button></dialog>
+  <script>import "../../scripts/course";</script>
+</Base>

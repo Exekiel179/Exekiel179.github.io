@@ -1,0 +1,8 @@
+---
+import { COURSES, courseUrl } from "../courses";
+interface Props { level?: "h2" | "h3" }
+const { level: H = "h3" } = Astro.props;
+---
+<ul class="courses">
+  {COURSES.map((c) => <li><a href={courseUrl(c)}><H class="course-name">{c.title}</H><p>{c.summary}</p><small>{c.steps.length} 关，{c.time}，免费</small></a></li>)}
+</ul>

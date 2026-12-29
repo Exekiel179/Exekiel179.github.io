@@ -20,6 +20,7 @@ const d = post.data;
         <time datetime={isoDate(d.date)}>{isoDate(d.date)}</time>
         {d.updated && <span>更新于 {isoDate(d.updated)}</span>}
         <span>约 {minutes(post)} 分钟</span>
+        <span data-reads hidden></span>
         {d.tags.map((t) => <a href={tagUrl(t)}>{t}</a>)}
       </p>
     </header>

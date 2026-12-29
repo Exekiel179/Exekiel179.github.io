@@ -1,0 +1,13 @@
+---
+import { SITE } from "../site";
+interface Props { title?: string; text?: string }
+const { title = "找我聊聊", text = "读到哪里不明白，或者有想一起做的东西，都可以来找我。" } = Astro.props;
+---
+<section class="contact" id="contact">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <p>邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
+  <figure><img src="/images/wechat.png" alt="Exekiel 的微信二维码" width="664" height="664" loading="lazy" /><figcaption>微信扫码加我</figcaption></figure>
+</section>

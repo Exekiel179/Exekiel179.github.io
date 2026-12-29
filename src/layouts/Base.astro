@@ -8,7 +8,7 @@ const { title, description = SITE.intro, type = "website" } = Astro.props;
 const full = title ? `${title} - ${SITE.name}` : `${SITE.name}：${SITE.title.replace(/。$/, "")}`;
 const canonical = SITE.url ? new URL(Astro.url.pathname, SITE.url).href : null;
 const here = Astro.url.pathname;
-const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, { href: "/projects/", text: "项目", on: here.startsWith("/projects") }];
+const nav = [{ href: "/", text: "文章", on: !/^\/(projects|courses)/.test(here) }, { href: "/courses/", text: "课程", on: here.startsWith("/courses") }, { href: "/projects/", text: "项目", on: here.startsWith("/projects") }];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -28,7 +28,7 @@ const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, {
       try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     </script>
   </head>
-  <body>
+  <body data-host={SITE.url ? new URL(SITE.url).hostname : undefined}>
     <a class="skip" href="#main">跳到正文</a>
     <header class="top">
       <a class="brand" href="/">{SITE.name}</a>
@@ -40,14 +40,16 @@ const nav = [{ href: "/", text: "文章", on: !here.startsWith("/projects") }, {
     </header>
     <main id="main"><slot /></main>
     <footer>
+      <a href="/#contact">联系我</a>
       <a href={SITE.github}>GitHub</a>
       {SITE.url && <a href="/rss.xml">RSS</a>}
+      <span data-visitors hidden></span>
     </footer>
     <dialog id="search" aria-label="搜索文章">
       <input type="search" placeholder="搜标题、正文或代码" aria-label="搜索文章" autocomplete="off" />
       <p role="status"></p>
       <ul></ul>
     </dialog>
-    <script>import "../scripts/site";</script>
+    <script>import "../scripts/site"; import "../scripts/reads";</script>
   </body>
 </html>

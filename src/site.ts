@@ -4,6 +4,7 @@ export const SITE = {
   title: "怕忘，所以记下来。",
   intro: "我写代码、搭服务，也做心理学和脑电数据分析的工具。做的时候弄明白了什么，就记在这儿。",
   url: "https://exekiel179.github.io", // 换域名时改这里；RSS 和站点地图也用它
+  email: "exekiel179179@gmail.com",
   github: "https://github.com/Exekiel179",
 };
 
